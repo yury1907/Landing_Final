@@ -1,0 +1,340 @@
+/* ================================
+   VARIABLES GLOBALES
+================================ */
+:root {
+  --primary: #2cb67d;
+  --primary-dark: #20855d;
+  --light: #ffffff;
+  --text: #333;
+  --bg: #f5f5f5;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --radius: 10px;
+  --max-width: 1200px;
+}
+
+/* ================================
+   RESETEO Y BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ================================
+   HEADER
+================================ */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--light);
+  box-shadow: 0 2px 10px var(--shadow);
+  z-index: 10;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.logo i {
+  margin-right: 8px;
+  font-size: 1.5rem;
+}
+
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.contact {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ================================
+   LANDING LAYOUT
+================================ */
+.landing {
+  display: grid;
+  grid-template-columns: 60px 1fr 420px;
+  height: 100vh;
+  margin-top: 70px;
+}
+
+/* ÍCONOS SOCIALES */
+.social {
+  background: var(--light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  box-shadow: 0 0 10px var(--shadow);
+}
+
+.social a {
+  color: var(--primary);
+  font-size: 1.1rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social a:hover {
+  transform: scale(1.2);
+  color: var(--primary-dark);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  background: url("https://images.unsplash.com/photo-1606813902643-3fdb3688b36b?auto=format&fit=crop&w=1200&q=80")
+    center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: var(--light);
+  padding: 5rem;
+  max-width: 600px;
+  animation: fadeInUp 1s ease;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.hero-content {
+  position: relative; /* permite posicionar elementos internos */
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  background-color: #f5f5f5; /* el gris */
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3; /* texto al frente */
+  padding: 4rem 2rem;
+  text-align: left;
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  z-index: 5; /* encima del gris, debajo del texto */
+  opacity: 0.45; /* más visible que antes */
+  pointer-events: none; /* no interfiere con clics */
+}
+
+.hero-bg-image img {
+  width: 70%;
+  max-width: 800px;
+  border-radius: var(--radius);
+  filter: brightness(1.2) contrast(1.1);
+  transform: translateY(-10px);
+  transition: opacity 0.5s ease;
+}
+
+/* BOTONES */
+.btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--light);
+}
+
+.btn.primary:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 2px solid var(--light);
+  color: var(--light);
+}
+
+.btn.secondary:hover {
+  background: var(--light);
+  color: var(--primary-dark);
+}
+
+
+/* FORMULARIO */
+.form-section {
+  background: var(--light);
+  padding: 2rem;
+  box-shadow: 0 15px 40px var(--shadow);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-section h2 {
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  gap: 0.8rem;
+}
+
+input,
+select {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border 0.3s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* PSEUDOCLASES FORMULARIO */
+input:invalid {
+  border-color: #d93025;
+}
+
+input:valid {
+  border-color: var(--primary);
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+  .landing {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    height: auto;
+  }
+
+  .social {
+    flex-direction: row;
+    justify-content: center;
+    padding: 1rem 0;
+  }
+
+  .hero-content {
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .form-section {
+    margin: 2rem;
+  }
+}
+
+/* ================================
+   ANIMACIONES
+================================ */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
